@@ -1,0 +1,741 @@
+/* ===== GALAXY DASHBOARD THEME - NO WHITE ===== */
+
+.pendaftar-galaxy-scope {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(to bottom right, #020617, #581c87, #0f172a);
+}
+
+/* Galaxy Canvas Background */
+#galaxy-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(to bottom right, #020617, #581c87, #0f172a);
+}
+
+/* Aurora Layers */
+.aurora-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.aurora-1 {
+    background: radial-gradient(ellipse at 20% 30%, rgba(138, 43, 226, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 191, 255, 0.3) 0%, transparent 50%);
+    animation: aurora-move-1 20s ease-in-out infinite;
+}
+
+.aurora-2 {
+    background: radial-gradient(ellipse at 60% 20%, rgba(255, 20, 147, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(75, 0, 130, 0.25) 0%, transparent 50%);
+    animation: aurora-move-2 25s ease-in-out infinite;
+}
+
+.aurora-3 {
+    background: radial-gradient(ellipse at 50% 50%, rgba(0, 255, 255, 0.2) 0%, transparent 60%);
+    animation: aurora-move-3 30s ease-in-out infinite;
+}
+
+@keyframes aurora-move-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-10%, 5%) scale(1.1); }
+    66% { transform: translate(10%, -5%) scale(0.9); }
+}
+
+@keyframes aurora-move-2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(5%, 10%) rotate(5deg); }
+}
+
+@keyframes aurora-move-3 {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.2) translate(-5%, 5%); }
+}
+
+/* Floating Blobs */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+}
+
+.floating-blob {
+    position: fixed;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    filter: blur(60px);
+    opacity: 0.2;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob-1 {
+    top: 0;
+    left: 25%;
+    width: 384px;
+    height: 384px;
+    background: #8b5cf6;
+}
+
+.blob-2 {
+    top: 33%;
+    right: 0;
+    width: 384px;
+    height: 384px;
+    background: #ec4899;
+    animation-delay: 2s;
+}
+
+.blob-3 {
+    bottom: 0;
+    left: 50%;
+    width: 384px;
+    height: 384px;
+    background: #3b82f6;
+    animation-delay: 4s;
+}
+
+/* Twinkle Stars */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes float-star {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    25% { transform: translateY(-20px) translateX(5px); }
+    50% { transform: translateY(-10px) translateX(-5px); }
+    75% { transform: translateY(-15px) translateX(8px); }
+}
+
+.twinkle-star {
+    position: fixed;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite, float-star 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Glassmorphism Cards - Dark Theme */
+.pendaftar-galaxy-scope .bg-white {
+    background: rgba(20, 20, 40, 0.4) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                0 0 60px rgba(139, 92, 246, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pendaftar-galaxy-scope .bg-white:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4),
+                0 0 80px rgba(139, 92, 246, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+/* Gradient Text */
+.pendaftar-galaxy-scope h1,
+.pendaftar-galaxy-scope h2,
+.pendaftar-galaxy-scope h3 {
+    background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 5s ease infinite;
+}
+
+.pendaftar-galaxy-scope .text-gray-900 {
+    color: #f3f4f6 !important;
+}
+
+.pendaftar-galaxy-scope .text-gray-600,
+.pendaftar-galaxy-scope .text-gray-700 {
+    color: #d1d5db !important;
+}
+
+.pendaftar-galaxy-scope .text-gray-500 {
+    color: #bab0e8 !important;
+}
+
+/* Background Overrides */
+.pendaftar-galaxy-scope .bg-gray-50,
+.pendaftar-galaxy-scope .bg-gray-100 {
+    background: transparent !important;
+}
+
+.pendaftar-galaxy-scope .min-h-screen.bg-gray-50 {
+    background: transparent !important;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(20deg); }
+}
+
+/* Buttons with Glow */
+.pendaftar-galaxy-scope a[class*="bg-gradient"],
+.pendaftar-galaxy-scope button[class*="bg-gradient"],
+.pendaftar-galaxy-scope .inline-flex[class*="bg-gradient"] {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+}
+
+.pendaftar-galaxy-scope a[class*="bg-gradient"]:hover,
+.pendaftar-galaxy-scope button[class*="bg-gradient"]:hover {
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+    transform: translateY(-2px);
+}
+
+.pendaftar-galaxy-scope a[class*="bg-gradient"]::before,
+.pendaftar-galaxy-scope button[class*="bg-gradient"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.pendaftar-galaxy-scope a[class*="bg-gradient"]:hover::before,
+.pendaftar-galaxy-scope button[class*="bg-gradient"]:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Progress Steps Enhancement */
+.pendaftar-galaxy-scope .w-8.h-8.rounded-full {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.pendaftar-galaxy-scope .w-8.h-8.rounded-full.bg-green-500 {
+    animation: pulse-glow 2s ease-in-out infinite;
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.pendaftar-galaxy-scope .w-8.h-8.rounded-full.bg-gray-300 {
+    background: rgba(139, 92, 246, 0.2) !important;
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.pendaftar-galaxy-scope .flex-1.h-1.bg-green-500 {
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.pendaftar-galaxy-scope .flex-1.h-1.bg-gray-300 {
+    background: rgba(139, 92, 246, 0.2) !important;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.8);
+    }
+}
+
+/* Status Badges - Dark Theme */
+.pendaftar-galaxy-scope span[class*="inline-flex"] {
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.pendaftar-galaxy-scope span[class*="inline-flex"]:hover {
+    transform: scale(1.05);
+}
+
+.pendaftar-galaxy-scope .bg-yellow-100 {
+    background: rgba(245, 158, 11, 0.2) !important;
+}
+
+.pendaftar-galaxy-scope .bg-green-100 {
+    background: rgba(16, 185, 129, 0.2) !important;
+}
+
+.pendaftar-galaxy-scope .bg-blue-100 {
+    background: rgba(59, 130, 246, 0.2) !important;
+}
+
+.pendaftar-galaxy-scope .bg-red-100 {
+    background: rgba(239, 68, 68, 0.2) !important;
+}
+
+.pendaftar-galaxy-scope .text-yellow-800 {
+    color: #fde047 !important;
+}
+
+.pendaftar-galaxy-scope .text-green-800 {
+    color: #86efac !important;
+}
+
+.pendaftar-galaxy-scope .text-blue-800 {
+    color: #93c5fd !important;
+}
+
+.pendaftar-galaxy-scope .text-red-800 {
+    color: #fca5a5 !important;
+}
+
+/* Alert Messages - Dark Theme */
+.pendaftar-galaxy-scope [class*="bg-green-100"] {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    backdrop-filter: blur(10px);
+    animation: slide-in-down 0.5s ease-out;
+}
+
+.pendaftar-galaxy-scope [class*="bg-red-100"] {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    backdrop-filter: blur(10px);
+    animation: slide-in-down 0.5s ease-out;
+}
+
+.pendaftar-galaxy-scope [class*="bg-yellow-100"] {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    backdrop-filter: blur(10px);
+    animation: slide-in-down 0.5s ease-out;
+}
+
+.pendaftar-galaxy-scope [class*="bg-blue-100"] {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+    backdrop-filter: blur(10px);
+    animation: slide-in-down 0.5s ease-out;
+}
+
+.pendaftar-galaxy-scope .text-green-700,
+.pendaftar-galaxy-scope .text-green-800 {
+    color: #86efac !important;
+}
+
+.pendaftar-galaxy-scope .text-red-700,
+.pendaftar-galaxy-scope .text-red-800 {
+    color: #fca5a5 !important;
+}
+
+.pendaftar-galaxy-scope .text-yellow-700,
+.pendaftar-galaxy-scope .text-yellow-800 {
+    color: #fde047 !important;
+}
+
+.pendaftar-galaxy-scope .text-blue-700,
+.pendaftar-galaxy-scope .text-blue-800 {
+    color: #93c5fd !important;
+}
+
+@keyframes slide-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Notification Cards - Dark Theme */
+.pendaftar-galaxy-scope .space-y-3 > div {
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    background: rgba(139, 92, 246, 0.05) !important;
+}
+
+.pendaftar-galaxy-scope .space-y-3 > div:hover {
+    transform: translateX(5px);
+    border-left-color: #a78bfa;
+    background: rgba(139, 92, 246, 0.15) !important;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+.pendaftar-galaxy-scope .bg-gray-50 {
+    background: rgba(139, 92, 246, 0.05) !important;
+}
+
+/* Document Cards - Dark Theme */
+.pendaftar-galaxy-scope .border.border-gray-200 {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    background: rgba(139, 92, 246, 0.05) !important;
+    border-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+.pendaftar-galaxy-scope .border.border-gray-200::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.pendaftar-galaxy-scope .border.border-gray-200:hover::before {
+    left: 100%;
+}
+
+.pendaftar-galaxy-scope .border.border-gray-200:hover {
+    border-color: #a78bfa !important;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+    transform: translateY(-3px);
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.pendaftar-galaxy-scope .w-16.h-16 {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Grid Enhancement */
+.pendaftar-galaxy-scope .grid > div {
+    animation: fade-in-up 0.6s ease-out backwards;
+}
+
+.pendaftar-galaxy-scope .grid > div:nth-child(1) { animation-delay: 0.1s; }
+.pendaftar-galaxy-scope .grid > div:nth-child(2) { animation-delay: 0.2s; }
+.pendaftar-galaxy-scope .grid > div:nth-child(3) { animation-delay: 0.3s; }
+.pendaftar-galaxy-scope .grid > div:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar Styling */
+.pendaftar-galaxy-scope ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.pendaftar-galaxy-scope ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.pendaftar-galaxy-scope ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+.pendaftar-galaxy-scope ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Icon Glow Effect - Enhanced */
+.pendaftar-galaxy-scope i[class*="fa-"] {
+    transition: all 0.3s ease;
+}
+
+.pendaftar-galaxy-scope i[class*="fa-"]:hover {
+    filter: drop-shadow(0 0 8px currentColor);
+    transform: scale(1.1);
+}
+
+.pendaftar-galaxy-scope .text-green-600 i,
+.pendaftar-galaxy-scope .text-green-500 i {
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.5));
+}
+
+.pendaftar-galaxy-scope .text-blue-600 i,
+.pendaftar-galaxy-scope .text-blue-500 i {
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5));
+}
+
+.pendaftar-galaxy-scope .text-red-600 i,
+.pendaftar-galaxy-scope .text-red-500 i {
+    filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5));
+}
+
+.pendaftar-galaxy-scope .text-yellow-600 i,
+.pendaftar-galaxy-scope .text-yellow-500 i {
+    filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.5));
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .aurora-layer {
+        opacity: 0.4;
+    }
+    
+    .pendaftar-galaxy-scope .bg-white:hover {
+        transform: none;
+    }
+}
+
+/* Loading State */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.pendaftar-galaxy-scope .loading {
+    background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Success/Error States with Glow - Dark Theme */
+.pendaftar-galaxy-scope .bg-green-50 {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.pendaftar-galaxy-scope .bg-red-50 {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+.pendaftar-galaxy-scope .bg-yellow-50 {
+    background: rgba(245, 158, 11, 0.1) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+.pendaftar-galaxy-scope .bg-blue-50 {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.pendaftar-galaxy-scope .text-green-600,
+.pendaftar-galaxy-scope .text-green-900 {
+    color: #86efac !important;
+}
+
+.pendaftar-galaxy-scope .text-red-600,
+.pendaftar-galaxy-scope .text-red-900 {
+    color: #fca5a5 !important;
+}
+
+.pendaftar-galaxy-scope .text-yellow-600 {
+    color: #fde047 !important;
+}
+
+.pendaftar-galaxy-scope .text-blue-600,
+.pendaftar-galaxy-scope .text-blue-900 {
+    color: #93c5fd !important;
+}
+
+/* Border Colors */
+.pendaftar-galaxy-scope .border-green-200 {
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.pendaftar-galaxy-scope .border-red-200 {
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.pendaftar-galaxy-scope .border-yellow-200 {
+    border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.pendaftar-galaxy-scope .border-blue-200 {
+    border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.pendaftar-galaxy-scope .border-gray-200,
+.pendaftar-galaxy-scope .border-gray-300 {
+    border-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Additional Text Colors */
+.pendaftar-galaxy-scope .text-gray-800 {
+    color: #f9fafb !important;
+}
+
+.pendaftar-galaxy-scope .text-gray-400 {
+    color: #c4b5fd !important;
+}
+
+.pendaftar-galaxy-scope .text-gray-300 {
+    color: #ddd6fe !important;
+}
+
+.pendaftar-galaxy-scope .text-purple-200,
+.pendaftar-galaxy-scope .text-purple-300 {
+    color: #ddd6fe !important;
+}
+
+/* Trophy Animation for Success */
+.pendaftar-galaxy-scope .fa-trophy {
+    animation: trophy-bounce 1s ease-in-out infinite;
+}
+
+@keyframes trophy-bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-5px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-5px) rotate(5deg);
+    }
+}
+
+/* Navigation Bar - Dark Galaxy Theme */
+.pendaftar-galaxy-scope ~ div nav,
+body:has(.pendaftar-galaxy-scope) nav {
+    background: rgba(20, 20, 40, 0.6) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.pendaftar-galaxy-scope ~ div nav .text-gray-900,
+body:has(.pendaftar-galaxy-scope) nav .text-gray-900 {
+    color: #f3f4f6 !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .text-gray-700,
+body:has(.pendaftar-galaxy-scope) nav .text-gray-700 {
+    color: #d1d5db !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .text-gray-500,
+body:has(.pendaftar-galaxy-scope) nav .text-gray-500 {
+    color: #bab0e8 !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .hover\:text-blue-600:hover,
+body:has(.pendaftar-galaxy-scope) nav .hover\:text-blue-600:hover {
+    color: #a78bfa !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .hover\:bg-blue-50:hover,
+body:has(.pendaftar-galaxy-scope) nav .hover\:bg-blue-50:hover {
+    background: rgba(139, 92, 246, 0.15) !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .bg-white,
+body:has(.pendaftar-galaxy-scope) nav .bg-white {
+    background: rgba(20, 20, 40, 0.8) !important;
+    border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .border-gray-100,
+body:has(.pendaftar-galaxy-scope) nav .border-gray-100 {
+    border-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .hover\:bg-gray-100:hover,
+body:has(.pendaftar-galaxy-scope) nav .hover\:bg-gray-100:hover {
+    background: rgba(139, 92, 246, 0.1) !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .hover\:bg-red-50:hover,
+body:has(.pendaftar-galaxy-scope) nav .hover\:bg-red-50:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav .text-red-600,
+body:has(.pendaftar-galaxy-scope) nav .text-red-600 {
+    color: #fca5a5 !important;
+}
+
+/* Logo Glow Effect */
+.pendaftar-galaxy-scope ~ div nav img,
+body:has(.pendaftar-galaxy-scope) nav img {
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.5));
+}
+
+/* Dropdown Menu Dark Theme */
+.pendaftar-galaxy-scope ~ div nav [x-show],
+body:has(.pendaftar-galaxy-scope) nav [x-show] {
+    background: rgba(20, 20, 40, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border-color: rgba(139, 92, 246, 0.3) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+/* Mobile Menu Button */
+.pendaftar-galaxy-scope ~ div nav #mobile-menu-toggle,
+body:has(.pendaftar-galaxy-scope) nav #mobile-menu-toggle {
+    color: #d1d5db !important;
+}
+
+.pendaftar-galaxy-scope ~ div nav #mobile-menu-toggle:hover,
+body:has(.pendaftar-galaxy-scope) nav #mobile-menu-toggle:hover {
+    color: #a78bfa !important;
+    background: rgba(139, 92, 246, 0.15) !important;
+}
+
+/* Particle Effect Container */
+.pendaftar-galaxy-scope::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    animation: particle-float 60s linear infinite;
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes particle-float {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
