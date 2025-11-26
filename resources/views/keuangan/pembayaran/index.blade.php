@@ -90,7 +90,7 @@
                                     <td>{{ $pembayaran->kode_invoice }}</td>
                                     <td>
                                         <strong>{{ $pembayaran->pendaftar->dataSiswa->nama_lengkap ?? '-' }}</strong><br>
-                                        <small class="text-muted">{{ $pembayaran->pendaftar->nomor_pendaftaran }}</small>
+                                        <small class="text-muted">{{ $pembayaran->pendaftar->nomor_pendaftaran ?? '-' }}</small>
                                     </td>
                                     <td>{{ $pembayaran->pendaftar->jurusan->nama_jurusan ?? '-' }}</td>
                                     <td>Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</td>

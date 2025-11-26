@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         
+        // Remove ValidatePostSize middleware to allow large uploads
+        $middleware->remove(\Illuminate\Http\Middleware\ValidatePostSize::class);
+        
         // Tambahkan alias untuk RoleMiddleware Anda di sini
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,

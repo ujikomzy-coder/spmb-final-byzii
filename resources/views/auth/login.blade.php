@@ -5,550 +5,899 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'SPMB Bakti Nusantara 666') }} - Login</title>
+    <title>{{ config('app.name', 'SPMB Bakti Nusantara 666') }} - Login & Register</title>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        /* ============ GLOBAL ANIMATIONS ============ */
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        @keyframes float-star {
-            0%, 100% { transform: translateY(0px) translateX(0px); }
-            25% { transform: translateY(-20px) translateX(5px); }
-            50% { transform: translateY(-10px) translateX(-5px); }
-            75% { transform: translateY(-15px) translateX(8px); }
-        }
-
-        @keyframes particle-burst {
-            0% {
-                opacity: 1;
-                transform: translate(var(--x), var(--y)) scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(calc(var(--x) * 2), calc(var(--y) * 2)) scale(0);
-            }
-        }
-
-        @keyframes turn-away {
-            0%, 100% { transform: rotateY(0deg); }
-            50% { transform: rotateY(25deg); }
-        }
-
-        @keyframes fade-in-up {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes scale-in {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes slide-down {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-30px); }
-        }
-
-        /* Utility Classes */
-        .twinkle-star { animation: twinkle 3s ease-in-out infinite; }
-        .float-star { animation: float-star 8s ease-in-out infinite; }
-        .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
-        .animate-scale-in { animation: scale-in 0.5s ease-out forwards; }
-        .animate-slide-down { animation: slide-down 0.3s ease-out forwards; }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-
-        /* ============ CHARACTER STYLING ============ */
-        .character-container {
-            perspective: 1000px;
-            width: 120px;
-            height: 140px;
-            margin: 0 auto 20px;
-        }
-
-        .character-svg {
-            filter: drop-shadow(0 10px 30px rgba(139, 92, 246, 0.3));
-            transition: filter 0.3s ease, opacity 0.3s ease;
+        html, body {
             width: 100%;
             height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow: hidden;
         }
 
-        .character-eyes {
-            transition: transform 0.1s ease-out;
+        body {
+            background: linear-gradient(135deg, #0a1a2f 0%, #1e5a96 50%, #3b7bc3 100%);
+            background-attachment: fixed;
         }
 
-        .character-eye {
-            transform-origin: 50% 50%;
-            transition: transform 0.1s ease-out;
-        }
-
-        /* ============ PREMIUM CARD STYLING ============ */
-        .premium-card {
-            background: rgba(20, 20, 40, 0.4);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(139, 92, 246, 0.2);
-            box-shadow: 
-                0 8px 32px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(139, 92, 246, 0.15),
-                inset 0 1px 1px rgba(255, 255, 255, 0.1);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .premium-card:hover {
-            box-shadow: 
-                0 12px 40px rgba(0, 0, 0, 0.4),
-                0 0 80px rgba(139, 92, 246, 0.2),
-                inset 0 1px 1px rgba(255, 255, 255, 0.15);
-        }
-
-        /* ============ INPUT STYLING ============ */
-        .input-field {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .input-field:focus {
-            background: rgba(139, 92, 246, 0.15);
-            border-color: rgba(139, 92, 246, 0.8);
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), inset 0 1px 2px rgba(139, 92, 246, 0.1);
-            outline: none;
-        }
-
-        .input-field::placeholder {
-            color: rgba(186, 176, 232, 0.5);
-        }
-
-        /* ============ BUTTON STYLING ============ */
-        .btn-premium {
-            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        /* ============= MAIN CONTAINER ============= */
+        .auth-container-wrapper {
+            width: 100%;
+            height: 100vh;
+            display: flex;
             position: relative;
             overflow: hidden;
-            border: none;
-            cursor: pointer;
         }
 
-        .btn-premium::before {
+        .auth-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .auth-container.show-register {
+            transform: translateX(-100%);
+        }
+
+        /* Enhanced slide animations for panels */
+        .auth-panel {
+            transform: translateX(0);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .auth-container.show-register .auth-panel:first-child {
+            transform: translateX(-20px);
+            opacity: 0.8;
+        }
+
+        .auth-container:not(.show-register) .auth-panel:last-child {
+            transform: translateX(20px);
+            opacity: 0.8;
+        }
+
+        /* ============= FORM PANEL ============= */
+        .auth-panel {
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            display: flex;
+            position: relative;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-panel-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-panel-content.form-section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .auth-panel-content.info-section {
+            flex: 1;
+            background: linear-gradient(135deg, #0a1a2f 0%, #1e5a96 50%, #3b7bc3 100%);
+            color: white;
+            justify-content: space-between;
+            padding: 3rem 2rem;
+            transform: translateX(0);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Info section slide animations */
+        .auth-container.show-register .auth-panel:first-child .info-section {
+            transform: translateX(-30px);
+            opacity: 0.7;
+        }
+
+        .auth-container:not(.show-register) .auth-panel:last-child .info-section {
+            transform: translateX(30px);
+            opacity: 0.7;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(0);
+            opacity: 1;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Form wrapper slide animations */
+        .auth-container.sliding .form-wrapper {
+            transform: translateX(0);
+            opacity: 0.9;
+        }
+
+        .auth-container.show-register .auth-panel:first-child .form-wrapper {
+            transform: translateX(-15px);
+            opacity: 0.8;
+        }
+
+        .auth-container:not(.show-register) .auth-panel:last-child .form-wrapper {
+            transform: translateX(15px);
+            opacity: 0.8;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0a1a2f;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .form-header p {
+            font-size: 0.95rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        /* ============= FORM STYLING ============= */
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            color: #374151;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group label i {
+            color: #1e5a96;
+            width: 16px;
+            text-align: center;
+        }
+
+        .form-group input {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            color: #111827;
+            padding: 0.9rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 400;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e5a96;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(30, 90, 150, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-group.password-group {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1.1rem;
+            top: 2.5rem;
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .toggle-password:hover {
+            color: #1e5a96;
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .error-text {
+            color: #dc2626;
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-weight: 500;
+        }
+
+        /* ============= FORM CONTROLS ============= */
+        .form-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.8rem;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1e5a96;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            margin: 0;
+            text-transform: none;
+            font-weight: 400;
+            color: #4b5563;
+        }
+
+        .forgot-password {
+            color: #1e5a96;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .forgot-password:hover {
+            color: #0d47a1;
+        }
+
+        /* ============= BUTTONS ============= */
+        .btn-submit {
+            background: linear-gradient(135deg, #1e5a96 0%, #0d47a1 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit::before {
             content: '';
             position: absolute;
             top: 0;
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.6s ease;
         }
 
-        .btn-premium:hover::before {
+        .btn-submit:hover::before {
             left: 100%;
         }
 
-        .btn-premium:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.4);
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(30, 90, 150, 0.4);
         }
 
-        .btn-premium:active {
-            transform: translateY(-1px);
+        .btn-submit:active {
+            transform: translateY(0);
         }
 
-        /* ============ LABEL STYLING ============ */
-        .label-text {
-            background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        /* ============= TOGGLE BUTTONS ============= */
+        .toggle-btn-section {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn-toggle {
+            background: rgba(30, 90, 150, 0.1);
+            color: #1e5a96;
+            padding: 0.8rem 1.8rem;
+            border: 2px solid #1e5a96;
+            border-radius: 8px;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        /* ============ RESPONSIVE ============ */
-        @media (max-width: 640px) {
-            .premium-card {
-                padding: 24px !important;
-            }
-            
-            .character-container {
-                width: 100px;
-                height: 120px;
+        .btn-toggle:hover {
+            background: #1e5a96;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 90, 150, 0.25);
+        }
+
+        .btn-toggle i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-toggle:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Toggle button animation states */
+        .btn-toggle.sliding {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        .btn-toggle {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.5s ease;
+        }
+
+        .btn-toggle:hover::before {
+            left: 100%;
+        }
+
+        /* ============= INFO SECTION ============= */
+        .info-header {
+            text-align: center;
+        }
+
+        .info-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .info-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            letter-spacing: 0.2px;
+        }
+
+        .info-footer {
+            text-align: center;
+        }
+
+        .info-footer .btn-toggle {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: white;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-footer .btn-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-btn-section.info-buttons {
+            margin-top: 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* ============= RESPONSIVE ============= */
+        @media (max-width: 1024px) {
+            .auth-panel-content.info-section {
+                display: none;
             }
 
-            .title-text {
-                font-size: 1.75rem;
+            .auth-panel-content.form-section {
+                flex: none;
+            }
+
+            .form-wrapper {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .auth-panel-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .form-header p {
+                font-size: 0.9rem;
+            }
+
+            .form-wrapper {
+                max-width: 100%;
+            }
+
+            .form-group input {
+                padding: 0.85rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .toggle-btn-section {
+                flex-direction: column;
+                gap: 0.8rem;
+                margin-top: 1.5rem;
+            }
+
+            .btn-toggle {
+                width: 100%;
+                justify-content: center;
+                padding: 0.9rem 1.5rem;
             }
         }
 
         @media (max-width: 480px) {
-            body {
-                padding: 12px;
+            .auth-container-wrapper {
+                height: auto;
+                min-height: 100vh;
             }
 
-            .character-container {
-                width: 80px;
-                height: 100px;
-                margin-bottom: 12px;
+            .auth-panel-content {
+                padding: 1.5rem 1rem;
             }
 
-            .premium-card {
-                padding: 20px !important;
+            .form-header h1 {
+                font-size: 1.4rem;
             }
 
-            .title-text {
-                font-size: 1.5rem;
+            .form-group {
+                margin-bottom: 1rem;
             }
+
+            .form-group input {
+                padding: 0.8rem 0.9rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-submit {
+                padding: 0.9rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-toggle {
+                font-size: 0.8rem;
+                padding: 0.75rem 1.2rem;
+            }
+
+            .toggle-password {
+                right: 1rem;
+                top: 2.4rem;
+            }
+        }
+
+        /* ============= ANIMATIONS ============= */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutLeft {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0.7;
+                transform: translateX(-20px);
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0.7;
+                transform: translateX(20px);
+            }
+        }
+
+        .form-wrapper {
+            animation: slideInLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .auth-container.show-register .auth-panel:last-child .form-wrapper {
+            animation: slideInRight 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .auth-container.sliding .auth-panel:first-child .form-wrapper {
+            animation: slideOutLeft 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .auth-container.sliding .auth-panel:last-child .form-wrapper {
+            animation: slideOutRight 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Info section animations */
+        .info-section {
+            animation: slideInRight 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+        }
+
+        .auth-container.show-register .auth-panel:last-child .info-section {
+            animation: slideInLeft 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
         }
     </style>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-slate-950 via-purple-900 to-slate-900">
-    <!-- Galaxy Background Container -->
-    <div id="galaxyBg" class="fixed inset-0 overflow-hidden z-0">
-        <!-- Cosmic Gradient Layers -->
-        <div class="absolute inset-0">
-            <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
-            <div class="absolute top-1/3 right-0 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-float" style="animation-delay: 2s;"></div>
-            <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-float" style="animation-delay: 4s;"></div>
-        </div>
+<body>
+    <div class="auth-container-wrapper">
+        <div class="auth-container" id="authContainer">
+            <!-- LOGIN PANEL -->
+            <div class="auth-panel">
+                <div class="auth-panel-content form-section">
+                    <div class="form-wrapper">
+                        <div class="form-header">
+                            <h1>👋 Selamat Datang</h1>
+                            <p>Masuk ke akun Anda untuk melanjutkan</p>
+                        </div>
 
-        <!-- Stars Container -->
-        <div id="starsContainer" class="absolute inset-0"></div>
-
-        <!-- Particle Container for Click Effects -->
-        <div id="particleContainer" class="absolute inset-0 pointer-events-none"></div>
-    </div>
-
-    <!-- Login Content -->
-    <div class="min-h-screen flex items-center justify-center relative z-10 py-12 px-4 sm:px-6 lg:px-8">
-        <div class="w-full max-w-lg">
-            <!-- Premium Login Card -->
-            <div class="premium-card rounded-3xl p-8 md:p-10 animate-scale-in">
-                <!-- Top Section with Character -->
-                <div class="text-center mb-8">
-                    <!-- Animated Character -->
-                    <div class="character-container">
-                        <svg class="character-svg" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Head -->
-                            <circle cx="60" cy="40" r="25" fill="url(#skinGradient)" stroke="rgba(139, 92, 246, 0.5)" stroke-width="1.5"/>
+                        <form method="POST" action="{{ route('login.store') }}" class="form" id="loginForm">
+                            @csrf
                             
-                            <!-- Eyes Container -->
-                            <g class="character-eyes" id="eyes">
-                                <!-- Left Eye -->
-                                <ellipse cx="48" cy="35" rx="6" ry="8" fill="white" opacity="0.9"/>
-                                <circle class="character-eye" cx="48" cy="35" r="3.5" fill="#1f2937" id="leftEye"/>
-                                
-                                <!-- Right Eye -->
-                                <ellipse cx="72" cy="35" rx="6" ry="8" fill="white" opacity="0.9"/>
-                                <circle class="character-eye" cx="72" cy="35" r="3.5" fill="#1f2937" id="rightEye"/>
-                            </g>
-                            
-                            <!-- Mouth -->
-                            <path d="M 55 50 Q 60 53 65 50" stroke="rgba(139, 92, 246, 0.6)" stroke-width="2" fill="none" stroke-linecap="round"/>
-                            
-                            <!-- Body -->
-                            <rect x="40" y="65" width="40" height="50" rx="10" fill="url(#bodyGradient)" stroke="rgba(139, 92, 246, 0.3)" stroke-width="1"/>
-                            
-                            <!-- Arms -->
-                            <line x1="40" y1="75" x2="20" y2="85" stroke="url(#skinGradient)" stroke-width="6" stroke-linecap="round"/>
-                            <line x1="80" y1="75" x2="100" y2="85" stroke="url(#skinGradient)" stroke-width="6" stroke-linecap="round"/>
-                            
-                            <!-- Gradients -->
-                            <defs>
-                                <linearGradient id="skinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#fecaca;stop-opacity:1" />
-                                    <stop offset="100%" style="stop-color:#fb923c;stop-opacity:1" />
-                                </linearGradient>
-                                <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:0.8" />
-                                    <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.6" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="login-email">
+                                    <i class="fas fa-envelope"></i> Email
+                                </label>
+                                <input 
+                                    id="login-email" 
+                                    type="email"
+                                    name="email" 
+                                    placeholder="nama@sekolah.com"
+                                    value="{{ old('email') }}"
+                                    autocomplete="email"
+                                    required
+                                    class="@error('email') error @enderror">
+                                @error('email')
+                                    <div class="error-text">
+                                        <i class="fas fa-circle-exclamation"></i>
+                                        <span>{{ $message }}</span>
+                                    </div>
+                                @enderror
+                            </div>
 
-                    <!-- Title -->
-                    <h2 class="title-text text-3xl md:text-4xl font-bold text-white mb-2 animate-fade-in-up">
-                        Selamat Datang
-                    </h2>
-                    <p class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-purple-300 to-pink-300 mb-1 animate-fade-in-up" style="animation-delay: 0.1s;">
-                        Sistem Penerimaan Murid Baru
-                    </p>
-                    <p class="text-purple-200 text-sm animate-fade-in-up" style="animation-delay: 0.2s;">
-                        <span class="font-semibold text-amber-300">SMK Bakti Nusantara 666</span>
-                    </p>
-                </div>
+                            <!-- Password -->
+                            <div class="form-group password-group">
+                                <label for="login-password">
+                                    <i class="fas fa-lock"></i> Password
+                                </label>
+                                <input 
+                                    id="login-password" 
+                                    type="password"
+                                    name="password" 
+                                    placeholder="••••••••"
+                                    autocomplete="current-password"
+                                    required
+                                    class="@error('password') error @enderror">
+                                <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)" tabindex="-1">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                @error('password')
+                                    <div class="error-text">
+                                        <i class="fas fa-circle-exclamation"></i>
+                                        <span>{{ $message }}</span>
+                                    </div>
+                                @enderror
+                            </div>
 
-                <!-- Login Form -->
-                <form class="space-y-5" method="POST" action="{{ route('login.store') }}" id="loginForm">
-                    @csrf
+                            <!-- Remember Me & Forgot Password -->
+                            <div class="form-row">
+                                <label class="checkbox-group">
+                                    <input type="checkbox" name="remember">
+                                    <span>Ingat saya</span>
+                                </label>
+                                <a href="#" class="forgot-password">Lupa password?</a>
+                            </div>
 
-                    <!-- Email Field -->
-                    <div class="animate-fade-in-up" style="animation-delay: 0.3s;">
-                        <label for="email" class="label-text text-xs uppercase tracking-wider mb-2 block">
-                            <i class="fas fa-envelope mr-2 text-purple-400"></i>Email Address
-                        </label>
-                        <input id="email" 
-                               name="email" 
-                               type="email" 
-                               autocomplete="email" 
-                               required 
-                               value="{{ old('email') }}"
-                               class="input-field w-full px-4 py-3 rounded-xl text-white @error('email') border-red-500 @enderror"
-                               placeholder="nama@sekolah.com">
-                        @error('email')
-                            <p class="mt-2 text-sm text-red-400 animate-slide-down">
-                                <i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}
-                            </p>
-                        @enderror
-                    </div>
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>Masuk
+                            </button>
+                        </form>
 
-                    <!-- Password Field -->
-                    <div class="animate-fade-in-up" style="animation-delay: 0.4s;">
-                        <label for="password" class="label-text text-xs uppercase tracking-wider mb-2 block">
-                            <i class="fas fa-lock mr-2 text-purple-400"></i>Password
-                        </label>
-                        <div class="relative">
-                            <input id="password" 
-                                   name="password" 
-                                   type="password" 
-                                   autocomplete="current-password" 
-                                   required 
-                                   class="input-field w-full px-4 py-3 rounded-xl text-white @error('password') border-red-500 @enderror"
-                                   placeholder="••••••••">
-                            <button type="button" 
-                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-purple-400 hover:text-purple-300 transition-colors"
-                                    onclick="togglePassword('password', 'toggleIcon')">
-                                <i class="fas fa-eye text-lg" id="toggleIcon"></i>
+                        <!-- Toggle to Register -->
+                        <div class="toggle-btn-section">
+                            <button type="button" class="btn-toggle" onclick="toggleAuthPanel()">
+                                <i class="fas fa-arrow-right"></i> Belum punya akun? Daftar sekarang
                             </button>
                         </div>
-                        @error('password')
-                            <p class="mt-2 text-sm text-red-400 animate-slide-down">
-                                <i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}
-                            </p>
-                        @enderror
                     </div>
+                </div>
 
-                    <!-- Remember Me -->
-                    <div class="flex items-center justify-between animate-fade-in-up" style="animation-delay: 0.5s;">
-                        <label class="flex items-center cursor-pointer">
-                            <input type="checkbox" name="remember" class="w-4 h-4 rounded accent-purple-500 bg-purple-400/20 border-purple-400/50">
-                            <span class="ml-2 text-sm text-purple-300">Ingat saya</span>
-                        </label>
-                        <a href="#" class="text-sm text-purple-300 hover:text-pink-300 transition-colors">
-                            Lupa password?
-                        </a>
+                <div class="auth-panel-content info-section">
+                    <div class="info-header">
+                        <h2>💪🏻 Bergabunglah dengan Kami</h2>
+                        <p>Mulai perjalanan pendidikan Anda bersama SPMB Bakti Nusantara</p>
                     </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="btn-premium w-full py-3 px-4 rounded-xl text-white font-semibold uppercase tracking-wider text-sm animate-fade-in-up" style="animation-delay: 0.6s;">
-                        <i class="fas fa-sign-in-alt mr-2"></i>Masuk ke Dashboard
-                    </button>
-
-                    <!-- Register Link -->
-                    <div class="text-center animate-fade-in-up" style="animation-delay: 0.7s;">
-                        <p class="text-purple-300 text-sm">
-                            Belum punya akun? 
-                            <a href="{{ route('register') }}" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-pink-400 font-semibold hover:opacity-80 transition-opacity">
-                                Daftar sekarang
-                            </a>
-                        </p>
+                    <div class="info-footer">
+                        <button type="button" class="btn-toggle" onclick="toggleAuthPanel()">
+                            <i class="fas fa-arrow-right"></i> Buat Akun Baru
+                        </button>
                     </div>
-                </form>
+                </div>
+            </div>
+
+            <!-- REGISTER PANEL -->
+            <div class="auth-panel">
+                <div class="auth-panel-content form-section">
+                    <div class="form-wrapper">
+                        <div class="form-header">
+                            <h1>✨ Daftar Sekarang</h1>
+                            <p>Buat akun baru untuk melanjutkan</p>
+                        </div>
+
+                        <form method="POST" action="{{ route('register.store') }}" class="form" id="registerForm">
+                            @csrf
+                            
+                            <!-- Full Name -->
+                            <div class="form-group">
+                                <label for="register-name">
+                                    <i class="fas fa-user"></i> Nama Lengkap
+                                </label>
+                                <input 
+                                    id="register-name" 
+                                    type="text"
+                                    name="name" 
+                                    placeholder="Nama lengkap Anda"
+                                    value="{{ old('name') }}"
+                                    required
+                                    class="@error('name') error @enderror">
+                                @error('name')
+                                    <div class="error-text">
+                                        <i class="fas fa-circle-exclamation"></i>
+                                        <span>{{ $message }}</span>
+                                    </div>
+                                @enderror
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="register-email">
+                                    <i class="fas fa-envelope"></i> Email
+                                </label>
+                                <input 
+                                    id="register-email" 
+                                    type="email"
+                                    name="email" 
+                                    placeholder="nama@sekolah.com"
+                                    value="{{ old('email') }}"
+                                    autocomplete="email"
+                                    required
+                                    class="@error('email') error @enderror">
+                                @error('email')
+                                    <div class="error-text">
+                                        <i class="fas fa-circle-exclamation"></i>
+                                        <span>{{ $message }}</span>
+                                    </div>
+                                @enderror
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group password-group">
+                                <label for="register-password">
+                                    <i class="fas fa-lock"></i> Password
+                                </label>
+                                <input 
+                                    id="register-password" 
+                                    type="password"
+                                    name="password" 
+                                    placeholder="••••••••"
+                                    autocomplete="new-password"
+                                    required
+                                    class="@error('password') error @enderror">
+                                <button type="button" class="toggle-password" onclick="togglePassword('register-password', this)" tabindex="-1">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                @error('password')
+                                    <div class="error-text">
+                                        <i class="fas fa-circle-exclamation"></i>
+                                        <span>{{ $message }}</span>
+                                    </div>
+                                @enderror
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="form-group password-group">
+                                <label for="register-password-confirm">
+                                    <i class="fas fa-lock"></i> Konfirmasi Password
+                                </label>
+                                <input 
+                                    id="register-password-confirm" 
+                                    type="password"
+                                    name="password_confirmation" 
+                                    placeholder="••••••••"
+                                    required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('register-password-confirm', this)" tabindex="-1">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+
+                            <!-- Terms -->
+                            <label class="checkbox-group" style="margin-bottom: 1.5rem; gap: 0.6rem;">
+                                <input type="checkbox" name="terms" required>
+                                <span>Saya setuju dengan <a href="#" style="color: #1e5a96; text-decoration: underline; font-weight: 600;">Syarat & Ketentuan</a></span>
+                            </label>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-user-plus" style="margin-right: 0.5rem;"></i>Daftar Sekarang
+                            </button>
+                        </form>
+
+                        <!-- Toggle to Login -->
+                        <div class="toggle-btn-section">
+                            <button type="button" class="btn-toggle" onclick="toggleAuthPanel()">
+                                <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Kembali ke Login
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-panel-content info-section">
+                    <div class="info-header">
+                        <h2>👨‍🎓 Raih Kesuksesan</h2>
+                        <p>Daftar sekarang dan mulai perjalanan pendidikan yang luar biasa</p>
+                    </div>
+                    <div class="info-footer">
+                        <button type="button" class="btn-toggle" onclick="toggleAuthPanel()">
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Sudah punya akun?
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // ============ GALAXY BACKGROUND STARS ============
-        function createStars() {
-            const container = document.getElementById('starsContainer');
-            const starCount = Math.max(50, Math.floor(window.innerWidth / 15));
+        const authContainer = document.getElementById('authContainer');
+        let isAnimating = false;
+
+        function toggleAuthPanel() {
+            if (isAnimating) return;
             
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                const x = Math.random() * 100;
-                const y = Math.random() * 100;
-                const size = Math.random() * 3 + 0.5;
-                const duration = Math.random() * 3 + 2;
-                const delay = Math.random() * 2;
-                
-                star.className = 'absolute twinkle-star float-star';
-                star.style.cssText = `
-                    left: ${x}%;
-                    top: ${y}%;
-                    width: ${size}px;
-                    height: ${size}px;
-                    background: #ffffff;
-                    border-radius: 50%;
-                    box-shadow: 0 0 ${size * 3}px rgba(139, 92, 246, 0.8);
-                    animation-duration: ${duration}s;
-                    animation-delay: ${delay}s;
-                `;
-                
-                container.appendChild(star);
-            }
+            isAnimating = true;
+            
+            // Add sliding class for smooth transition
+            authContainer.classList.add('sliding');
+            
+            // Add button animation
+            const toggleButtons = document.querySelectorAll('.btn-toggle');
+            toggleButtons.forEach(btn => btn.classList.add('sliding'));
+            
+            // Perform the main toggle after a brief delay
+            setTimeout(() => {
+                authContainer.classList.toggle('show-register');
+            }, 50);
+            
+            // Remove sliding classes after animation completes
+            setTimeout(() => {
+                authContainer.classList.remove('sliding');
+                toggleButtons.forEach(btn => btn.classList.remove('sliding'));
+                isAnimating = false;
+            }, 750);
         }
 
-        // ============ INTERACTIVE PARTICLES ON CLICK ============
-        function createParticles(x, y) {
-            const container = document.getElementById('particleContainer');
-            const particleCount = 12;
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const icon = button.querySelector('i');
             
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                const angle = (360 / particleCount) * i;
-                const distance = 60;
-                const vx = Math.cos((angle * Math.PI) / 180) * distance;
-                const vy = Math.sin((angle * Math.PI) / 180) * distance;
-                
-                particle.className = 'absolute rounded-full pointer-events-none';
-                particle.style.cssText = `
-                    left: ${x}px;
-                    top: ${y}px;
-                    width: 8px;
-                    height: 8px;
-                    background: radial-gradient(circle, #ec4899, #8b5cf6);
-                    box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
-                    --x: ${vx}px;
-                    --y: ${vy}px;
-                    animation: particle-burst 1s ease-out forwards;
-                `;
-                
-                container.appendChild(particle);
-                setTimeout(() => particle.remove(), 1000);
-            }
-        }
-
-        // ============ CHARACTER EYE TRACKING ============
-        function initCharacterInteraction() {
-            const leftEye = document.getElementById('leftEye');
-            const rightEye = document.getElementById('rightEye');
-            const eyesContainer = document.getElementById('eyes');
-            const emailInput = document.getElementById('email');
-            const passwordInput = document.getElementById('password');
-            const characterSvg = document.querySelector('.character-svg');
-            
-            let isPrivacyMode = false;
-            
-            // Eye tracking on mouse move
-            document.addEventListener('mousemove', (e) => {
-                if (isPrivacyMode) return;
-                
-                const characterRect = eyesContainer.getBoundingClientRect();
-                const characterCenterX = characterRect.left + characterRect.width / 2;
-                const characterCenterY = characterRect.top + characterRect.height / 2;
-                
-                const angle = Math.atan2(e.clientY - characterCenterY, e.clientX - characterCenterX);
-                const distance = 2.5;
-                
-                const leftPupilX = 48 + Math.cos(angle) * distance;
-                const leftPupilY = 35 + Math.sin(angle) * distance;
-                const rightPupilX = 72 + Math.cos(angle) * distance;
-                const rightPupilY = 35 + Math.sin(angle) * distance;
-                
-                leftEye.setAttribute('cx', leftPupilX);
-                leftEye.setAttribute('cy', leftPupilY);
-                rightEye.setAttribute('cx', rightPupilX);
-                rightEye.setAttribute('cy', rightPupilY);
-            });
-            
-            // Focus on email = character looks attentive
-            emailInput.addEventListener('focus', () => {
-                isPrivacyMode = false;
-                characterSvg.style.filter = 'drop-shadow(0 10px 30px rgba(139, 92, 246, 0.5))';
-            });
-            
-            emailInput.addEventListener('blur', () => {
-                characterSvg.style.filter = 'drop-shadow(0 10px 30px rgba(139, 92, 246, 0.3))';
-            });
-            
-            // Focus on password = character enters privacy mode
-            passwordInput.addEventListener('focus', () => {
-                isPrivacyMode = true;
-                eyesContainer.style.animation = 'turn-away 0.6s ease-in-out forwards';
-                characterSvg.style.filter = 'drop-shadow(0 10px 30px rgba(139, 92, 246, 0.2))';
-                characterSvg.style.opacity = '0.7';
-            });
-            
-            passwordInput.addEventListener('blur', () => {
-                isPrivacyMode = false;
-                eyesContainer.style.animation = 'none';
-                eyesContainer.style.transform = 'rotateY(0deg)';
-                characterSvg.style.filter = 'drop-shadow(0 10px 30px rgba(139, 92, 246, 0.3))';
-                characterSvg.style.opacity = '1';
-            });
-        }
-
-        // ============ CLICK TO SPAWN PARTICLES ============
-        document.getElementById('galaxyBg').addEventListener('click', (e) => {
-            createParticles(e.clientX, e.clientY);
-        });
-
-        // ============ PASSWORD TOGGLE ============
-        function togglePassword(inputId, iconId) {
-            const passwordInput = document.getElementById(inputId);
-            const toggleIcon = document.getElementById(iconId);
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                toggleIcon.classList.remove('fa-eye');
-                toggleIcon.classList.add('fa-eye-slash');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
             } else {
-                passwordInput.type = 'password';
-                toggleIcon.classList.remove('fa-eye-slash');
-                toggleIcon.classList.add('fa-eye');
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
             }
         }
 
-        // ============ INITIALIZE ============
-        document.addEventListener('DOMContentLoaded', () => {
-            createStars();
-            initCharacterInteraction();
-        });
-
-        // ============ RESPONSIVE STARS ON RESIZE ============
-        window.addEventListener('resize', () => {
-            const container = document.getElementById('starsContainer');
-            container.innerHTML = '';
-            createStars();
+        // Check URL parameter to show register on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('tab') === 'register') {
+                authContainer.classList.add('show-register');
+            }
         });
     </script>
 </body>
